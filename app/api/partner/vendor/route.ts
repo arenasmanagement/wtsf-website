@@ -64,6 +64,12 @@ const VendorSchema = z.object({
 // ── Handler ──────────────────────────────────────────────────────────
 export async function POST(request: NextRequest) {
   try {
+    // 2026 season closed — vendor applications no longer accepted
+    return NextResponse.json(
+      { error: "Commercial vendor applications for the 2026 West Tennessee State Fair are now closed. Contact the fair directly at wtsfair@gmail.com for 2027 inquiries." },
+      { status: 410 }
+    );
+
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
     const rl = await checkRateLimit(ip, "vendor_form", 3, 60 * 60 * 1000);
     if (!rl.success) {

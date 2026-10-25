@@ -64,15 +64,15 @@ const PAGEANT_EVENTS = [
     title: "Traditional Fair Pageants",
     date: "October 17, 2026",
     description:
-      "Our beloved tradition returns in 2026 with pageant opportunities for contestants ages 0–13 years across seven divisions. Registration is now open — register at wtsfair.com/pageants/register. Closes October 14, 2026.",
+      "Our beloved tradition completed its 2026 season with pageant opportunities for contestants ages 0–13 years across seven divisions. Thank you to all who participated — we hope to see you back in 2027!",
     highlights: [
       "Seven divisions for ages 0–13 years",
       "Williams Auditorium · Henderson, Tennessee",
       "Confirmed arrival and competition times by division",
-      "Online registration is now open at wtsfair.com/pageants/register",
+      "Registration for 2026 is now closed — see you in 2027!",
     ],
-    ctaLabel: "View Divisions & Register",
-    ctaHref: "/pageants/register",
+    ctaLabel: "Contact Pageant Team",
+    ctaHref: "mailto:wtsfpageant@outlook.com",
     accentColor: "#D4A827",
   },
 ] as const;
@@ -157,9 +157,9 @@ const FAQS: FaqItem[] = [
       "Potentially, yes — but eligibility for the Miss Tennessee Local Preliminary is governed by the Miss Tennessee Organization's rules, which may affect participation. Please review the requirements at misstennessee.org/compete for the preliminary, and contact wtsfpageant@outlook.com for questions about the Traditional Fair Pageants. Entry into each event is handled separately.",
   },
   {
-    question: "How do I register for the Traditional Fair Pageants?",
+    question: "Will there be Traditional Fair Pageants in 2027?",
     answer:
-      "Online registration for the 2026 Traditional Fair Pageants is now open! Register at wtsfair.com/pageants/register. Registration closes October 14, 2026. For questions, contact the pageant team at wtsfpageant@outlook.com.",
+      "Registration for the 2026 Traditional Fair Pageants is now closed. We look forward to hosting the Traditional Fair Pageants again in 2027. For questions or to be notified about future pageants, contact the pageant team at wtsfpageant@outlook.com.",
   },
   {
     question: "What are the arrival and competition times for each division?",
@@ -492,7 +492,6 @@ export default function PageantsPage() {
                     {[
                       "Baby Miss · Tiny Miss · Toddler Miss · Little Miss",
                       "Young Miss · Petite Miss · Junior Miss",
-                      "Register online at wtsfair.com/pageants/register",
                     ].map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <span
@@ -504,16 +503,16 @@ export default function PageantsPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    href="/pageants/register"
+                  <a
+                    href="mailto:wtsfpageant@outlook.com"
                     className="mt-auto text-xs font-bold tracking-widest uppercase flex items-center gap-2 transition-opacity hover:opacity-70"
                     style={{ color: "#D4A827" }}
                   >
-                    View Divisions &amp; Register
+                    Contact Pageant Team
                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
@@ -650,7 +649,7 @@ export default function PageantsPage() {
           </div>
 
           <p className="text-xs mt-5 leading-relaxed" style={{ color: "#8B7355" }}>
-            All times are at Williams Auditorium, Henderson, Tennessee. Registration closes October 14, 2026. Contact{" "}
+            All times are at Williams Auditorium, Henderson, Tennessee. 2026 registration has closed. Contact{" "}
             <a
               href="mailto:wtsfpageant@outlook.com"
               className="underline hover:no-underline"

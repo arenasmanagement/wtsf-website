@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import VendorForm from "@/components/partner/VendorForm";
 import {
   COMMERCIAL_VENDOR_CATEGORIES,
   FOOD_VENDOR_COORDINATORS,
@@ -857,7 +856,51 @@ export default function VendorsPage() {
                 not guarantee acceptance or placement.
               </p>
             </div>
-            <VendorForm />
+            {/* Commercial vendor applications closed for 2026 */}
+            <div
+              className="p-7 flex flex-col sm:flex-row sm:items-start gap-5"
+              style={{ backgroundColor: "#FFF8E8", border: "2px solid #D4A827" }}
+              role="status"
+              aria-label="Commercial vendor applications closed"
+            >
+              <svg
+                className="w-6 h-6 flex-shrink-0 mt-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="#D4A827"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"
+                />
+              </svg>
+              <div>
+                <p
+                  className="text-base font-bold mb-2"
+                  style={{ color: "#2C4A2E" }}
+                >
+                  Commercial Vendor Applications Closed for 2026
+                </p>
+                <p className="text-sm leading-relaxed mb-3" style={{ color: "#5C4A32" }}>
+                  The 2026 West Tennessee State Fair has concluded. Commercial vendor
+                  applications for the 2026 season are no longer being accepted.
+                </p>
+                <p className="text-sm leading-relaxed" style={{ color: "#5C4A32" }}>
+                  For 2027 vendor inquiries, email us at{" "}
+                  <a
+                    href="mailto:wtsfair@gmail.com?subject=2027%20Vendor%20Inquiry"
+                    className="font-bold underline hover:no-underline"
+                    style={{ color: "#2C4A2E" }}
+                  >
+                    wtsfair@gmail.com
+                  </a>.
+                  We will announce the 2027 vendor application process on social media
+                  when dates are confirmed.
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* ── What Happens Next? ──────────────────────────────── */}

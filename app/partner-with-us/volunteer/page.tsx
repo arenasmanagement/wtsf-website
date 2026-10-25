@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import VolunteerForm from "@/components/partner/VolunteerForm";
 import { FAIR_CONFIG } from "@/lib/fair-config";
 
 export const metadata: Metadata = {
@@ -229,7 +228,52 @@ export default function VolunteerPage() {
                 Submission is an expression of interest — it does not guarantee a volunteer assignment.
               </p>
             </div>
-            <VolunteerForm />
+            {/* Volunteer interest form closed for 2026 */}
+            <div
+              className="p-7 flex flex-col sm:flex-row sm:items-start gap-5"
+              style={{ backgroundColor: "#FFF8E8", border: "2px solid #D4A827" }}
+              role="status"
+              aria-label="Volunteer interest form closed"
+            >
+              <svg
+                className="w-6 h-6 flex-shrink-0 mt-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="#D4A827"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"
+                />
+              </svg>
+              <div>
+                <p
+                  className="text-base font-bold mb-2"
+                  style={{ color: "#2C4A2E" }}
+                >
+                  Thank You for Your Interest — 2026 Season Concluded
+                </p>
+                <p className="text-sm leading-relaxed mb-3" style={{ color: "#5C4A32" }}>
+                  The 2026 West Tennessee State Fair has concluded. Volunteer interest
+                  submissions for the 2026 season are no longer being accepted.
+                  Thank you to everyone who helped make this year special.
+                </p>
+                <p className="text-sm leading-relaxed" style={{ color: "#5C4A32" }}>
+                  If you are interested in volunteering at the 2027 fair, email us at{" "}
+                  <a
+                    href="mailto:wtsfair@gmail.com?subject=2027%20Volunteer%20Interest"
+                    className="font-bold underline hover:no-underline"
+                    style={{ color: "#2C4A2E" }}
+                  >
+                    wtsfair@gmail.com
+                  </a>.
+                  We will announce the 2027 volunteer program on social media when
+                  planning begins.
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* ── What Happens Next? ──────────────────────────────── */}
