@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
     const result = VendorSchema.safeParse(body);
     if (!result.success) {
       const errors: Record<string, string> = {};
-      for (const issue of result.error.issues) {
+      for (const issue of (result.error?.issues ?? [])) {
         const key = issue.path[0] as string;
         errors[key] = issue.message;
       }
