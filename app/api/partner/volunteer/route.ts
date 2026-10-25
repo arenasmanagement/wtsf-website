@@ -87,14 +87,14 @@ export async function POST(request: NextRequest) {
     const result = VolunteerSchema.safeParse(body);
     if (!result.success) {
       const errors: Record<string, string> = {};
-      for (const issue of result.error.issues) {
+      for (const issue of result.error!.issues) {
         const key = issue.path[0] as string;
         errors[key] = issue.message;
       }
       return NextResponse.json({ errors }, { status: 422 });
     }
 
-    const data = result.data;
+    const data = result.data!;
 
     // Email match
     if (data.email.toLowerCase() !== data.confirmEmail.toLowerCase()) {
