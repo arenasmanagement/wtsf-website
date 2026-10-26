@@ -209,14 +209,14 @@ export async function POST(request: NextRequest) {
     ]);
 
     if (notifyResult.status === "rejected") {
-      console.error("[volunteer-api] Fair notification failed:", notifyResult.reason);
+      console.error("[volunteer-api] Fair notification failed:", (notifyResult as PromiseRejectedResult).reason);
       return NextResponse.json(
         { error: "Failed to send your form. Please try again or contact us directly." },
         { status: 502 }
       );
     }
     if (confirmResult.status === "rejected") {
-      console.warn("[volunteer-api] Applicant confirmation failed:", confirmResult.reason);
+      console.warn("[volunteer-api] Applicant confirmation failed:", (confirmResult as PromiseRejectedResult).reason);
     }
 
     return NextResponse.json({ success: true });
