@@ -231,7 +231,7 @@ export async function POST(request: NextRequest) {
       applicantName: data.applicantName,
       businessName:  data.businessName,
       email:         data.email,
-      categoryName:  category.name,
+      categoryName:  category!.name,
       boothSize:     size!.label,
       cost,
     });
