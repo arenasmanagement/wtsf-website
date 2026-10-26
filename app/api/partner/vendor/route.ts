@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
         { status: 422 }
       );
     }
-    if (category.requiresCleanupDeposit && data.cleanupDepositAck !== true) {
+    if (category!.requiresCleanupDeposit && data.cleanupDepositAck !== true) {
       return NextResponse.json(
         { errors: { cleanupDepositAck: "Please acknowledge the refundable $100 cleanup deposit." } },
         { status: 422 }
@@ -204,9 +204,9 @@ export async function POST(request: NextRequest) {
         productDescription: data.productDescription,
         itemsSold:         data.itemsSold,
         insideOrOutside:   insideOutsideLabel[data.insideOrOutside] ?? data.insideOrOutside,
-        categoryName:      category.name,
-        boothSize:         size.label,
-        boothPrice:        size.price,
+        categoryName:      category!.name,
+        boothSize:         size!.label,
+        boothPrice:        size!.price,
         numberOfSpaces:    data.numberOfSpaces || undefined,
         placementRequest:  data.placementRequest || undefined,
       },
@@ -232,7 +232,7 @@ export async function POST(request: NextRequest) {
       businessName:  data.businessName,
       email:         data.email,
       categoryName:  category.name,
-      boothSize:     size.label,
+      boothSize:     size!.label,
       cost,
     });
 
