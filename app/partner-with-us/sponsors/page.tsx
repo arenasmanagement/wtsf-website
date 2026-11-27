@@ -332,7 +332,7 @@ export default function SponsorsPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
             <a
-              href={`mailto:wtsfair@gmail.com?subject=Sponsorship%20Inquiry%20%E2%80%94%20WTSF%20${YEAR}`}
+              href="mailto:wtsfair@gmail.com?subject=WTSF%20Sponsorship%20Inquiry"
               className="flex items-center gap-3 transition-opacity hover:opacity-80"
               style={{ color: "#F5EDD4" }}
             >
