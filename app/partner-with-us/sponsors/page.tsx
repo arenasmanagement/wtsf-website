@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SponsorForm from "@/components/partner/SponsorForm";
+import SponsorContactNotice from "@/components/partner/SponsorContactNotice";
 import { SPONSOR_PACKAGES } from "@/lib/sponsor-config";
 import { FAIR_CONFIG } from "@/lib/fair-config";
 
@@ -113,8 +113,8 @@ export default function SponsorsPage() {
             <SectionLabel>Packages</SectionLabel>
             <SectionHeading id="packages-heading">Sponsorship Packages</SectionHeading>
             <p className="text-base leading-relaxed max-w-2xl" style={{ color: "#5C4A32" }}>
-              We can work out ideas to fit every budget. Review the tiers below, then use the application
-              form to apply or request a custom arrangement.
+              We can work out ideas to fit every budget. Review the tiers below, then email us to apply or
+              request a custom arrangement.
             </p>
           </div>
 
@@ -168,7 +168,7 @@ export default function SponsorsPage() {
               We can work out ideas to fit every budget.
             </p>
             <p className="text-sm" style={{ color: "#C5D9C6" }}>
-              Not sure which package is right for you? Select &ldquo;I would like to discuss a custom sponsorship&rdquo; in the application form below and we&apos;ll be in touch.
+              Not sure which package is right for you? Email us at wtsfair@gmail.com and we&apos;ll work out a custom sponsorship with you.
             </p>
           </div>
 
@@ -178,12 +178,10 @@ export default function SponsorsPage() {
               <SectionLabel>Apply Now</SectionLabel>
               <SectionHeading id="sponsor-form-heading">Sponsor Application</SectionHeading>
               <p className="text-sm leading-relaxed max-w-xl" style={{ color: "#5C4A32" }}>
-                Fill out the form below to apply for a {YEAR} West Tennessee State Fair sponsorship.
-                Submission of this form is an application — it does not guarantee acceptance. We will
-                review your application and contact you about next steps.
+                To apply for a West Tennessee State Fair sponsorship, email the fair team. Sending an inquiry does not guarantee acceptance. We will review it and contact you about next steps.
               </p>
             </div>
-            <SponsorForm />
+            <SponsorContactNotice year={YEAR} />
           </div>
 
           {/* ── What Happens Next? ────────────────────────────── */}
@@ -204,8 +202,8 @@ export default function SponsorsPage() {
               {[
                 {
                   step: 1,
-                  title: "Submit Your Application",
-                  body: "Complete and submit the sponsorship application form above.",
+                  title: "Send Your Inquiry",
+                  body: "Email wtsfair@gmail.com with your business details and the package you want.",
                 },
                 {
                   step: 2,

@@ -39,7 +39,16 @@ const SponsorSchema = z.object({
 });
 
 // ── Handler ─────────────────────────────────────────────────────────
+// Online sponsor applications were retired in Nov 2026 so the site no longer
+// depends on Resend for sponsors. Inquiries go to wtsfair@gmail.com instead.
+// Set SPONSOR_FORM_ENABLED=true to restore the original behaviour below.
+export const SPONSOR_FORM_CLOSED_MESSAGE =
+  "Online sponsor applications are closed. Please email wtsfair@gmail.com about sponsorships.";
+
 export async function POST(request: NextRequest) {
+  if (process.env.SPONSOR_FORM_ENABLED !== "true") {
+    return NextResponse.json({ error: SPONSOR_FORM_CLOSED_MESSAGE }, { status: 410 });
+  }
   try {
     // Rate limit
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";

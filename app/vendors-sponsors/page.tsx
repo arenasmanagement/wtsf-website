@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
-import SponsorForm from "@/components/partner/SponsorForm";
+import SponsorContactNotice from "@/components/partner/SponsorContactNotice";
 import VendorForm from "@/components/partner/VendorForm";
 import VolunteerForm from "@/components/partner/VolunteerForm";
 import { SPONSOR_PACKAGES } from "@/lib/sponsor-config";
@@ -254,7 +254,7 @@ export default function VendorsSponsorsPage() {
               We can work out ideas to fit every budget.
             </p>
             <p className="text-sm" style={{ color: "#C5D9C6" }}>
-              Not sure which package is right for you? Select &ldquo;I would like to discuss a custom sponsorship&rdquo; in the application form below and we&apos;ll be in touch.
+              Not sure which package is right for you? Email us at wtsfair@gmail.com and we&apos;ll work out a custom sponsorship with you.
             </p>
           </div>
 
@@ -264,10 +264,10 @@ export default function VendorsSponsorsPage() {
               <SectionLabel>Apply Now</SectionLabel>
               <SectionHeading id="sponsor-form-heading">Sponsor Application</SectionHeading>
               <p className="text-sm leading-relaxed max-w-xl" style={{ color: "#5C4A32" }}>
-                Fill out the form below to apply for a {YEAR} West Tennessee State Fair sponsorship. Submission of this form is an application — it does not guarantee acceptance. We will review your application and contact you about next steps.
+                To apply for a West Tennessee State Fair sponsorship, email the fair team. Sending an inquiry does not guarantee acceptance. We will review it and contact you about next steps.
               </p>
             </div>
-            <SponsorForm />
+            <SponsorContactNotice year={YEAR} />
           </div>
         </div>
       </section>
