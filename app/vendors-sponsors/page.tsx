@@ -267,7 +267,7 @@ export default function VendorsSponsorsPage() {
                 To apply for a West Tennessee State Fair sponsorship, email the fair team. Sending an inquiry does not guarantee acceptance. We will review it and contact you about next steps.
               </p>
             </div>
-            <SponsorContactNotice year={YEAR} />
+            <SponsorContactNotice />
           </div>
         </div>
       </section>

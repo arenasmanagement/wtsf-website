@@ -4,8 +4,10 @@
 
 export const SPONSOR_CONTACT_EMAIL = "wtsfair@gmail.com";
 
-export default function SponsorContactNotice({ year }: { year: number | string }) {
-  const subject = encodeURIComponent(`Sponsorship Inquiry — WTSF ${year}`);
+export const SPONSOR_EMAIL_SUBJECT = "WTSF Sponsorship Inquiry";
+
+export default function SponsorContactNotice() {
+  const subject = encodeURIComponent(SPONSOR_EMAIL_SUBJECT);
   return (
     <div
       className="p-7 sm:p-9"

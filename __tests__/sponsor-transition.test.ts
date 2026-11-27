@@ -31,10 +31,11 @@ describe("sponsor form transition (Nov 2026)", () => {
     expect(Resend).not.toHaveBeenCalled();
   });
 
-  it("contact notice links to wtsfair@gmail.com with a sponsorship subject", () => {
+  it("contact notice links to wtsfair@gmail.com with a year-free subject", () => {
     expect(SPONSOR_CONTACT_EMAIL).toBe("wtsfair@gmail.com");
-    const el = SponsorContactNotice({ year: 2027 });
+    const el = SponsorContactNotice();
     const html = JSON.stringify(el);
-    expect(html).toContain("mailto:wtsfair@gmail.com?subject=Sponsorship%20Inquiry");
+    expect(html).toContain("mailto:wtsfair@gmail.com?subject=WTSF%20Sponsorship%20Inquiry\"");
+    expect(html).not.toMatch(/20[0-9]{2}/);
   });
 });
